@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinus Medical Dental - مستلزمات طب الأسنان العراقية</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #ffffff; color: #333; line-height: 1.6; }
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+            color: white; padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: bold; }
+        .logo-img { width: 50px; height: 50px; background: #8B0000; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { color: white; text-decoration: none; transition: color 0.3s; font-weight: 500; }
+        .nav-links a:hover { color: #c9a227; }
+        
+        .hero {
+            margin-top: 80px; background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            padding: 80px 0; text-align: center; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; right: -10%; width: 600px; height: 600px;
+            background: rgba(139, 0, 0, 0.05); border-radius: 50%;
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .hero-content h1 { font-size: 3rem; color: #1a1a1a; margin-bottom: 20px; }
+        .hero-content h1 span { color: #8B0000; }
+        .hero-content p { font-size: 1.3rem; color: #666; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .phone-number { font-size: 1.8rem; color: #8B0000; font-weight: bold; margin: 20px 0; display: block; text-decoration: none; }
+        .contact-btn {
+            display: inline-block; background: #25D366; color: white; padding: 15px 40px;
+            border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s; margin-top: 10px;
+        }
+        .contact-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3); }
+        
+        .products { padding: 80px 0; background: #f5f5f5; }
+        .section-title {
+            text-align: center; font-size: 2.5rem; color: #1a1a1a; margin-bottom: 50px; position: relative;
+        }
+        .section-title::after {
+            content: ''; display: block; width: 80px; height: 4px; background: #8B0000;
+            margin: 15px auto; border-radius: 2px;
+        }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .product-card {
+            background: white; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eee;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        .product-image {
+            width: 100%; height: 350px; object-fit: cover; display: block;
+        }
+        .image-container { position: relative; }
+        .product-badge {
+            position: absolute; top: 15px; right: 15px; background: #8B0000; color: white;
+            padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; z-index: 10;
+        }
+        .product-info { padding: 25px; }
+        .product-name { font-size: 1.4rem; color: #1a1a1a; margin-bottom: 10px; font-weight: bold; }
+        .product-description { color: #666; margin-bottom: 15px; line-height: 1.6; }
+        .product-specs {
+            background: #f5f5f5; padding: 15px; border-radius: 8px; margin-bottom: 15px;
+            font-size: 0.9rem; border-right: 3px solid #8B0000;
+        }
+        .product-specs strong { color: #8B0000; }
+        .price { font-size: 1.6rem; color: #8B0000; font-weight: bold; text-align: left; margin-bottom: 15px; }
+        .whatsapp-btn {
+            display: block; width: 100%; padding: 12px; background: #25D366; color: white;
+            text-align: center; text-decoration: none; border-radius: 8px; font-weight: bold;
+            transition: background 0.3s; border: none; cursor: pointer; font-size: 1rem;
+        }
+        .whatsapp-btn:hover { background: #128C7E; }
+        
+        .features { padding: 80px 0; background: white; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-top: 40px; }
+        .feature-box { text-align: center; padding: 30px; border-radius: 10px; transition: background 0.3s; }
+        .feature-box:hover { background: #f5f5f5; }
+        .feature-icon { font-size: 3rem; margin-bottom: 20px; color: #8B0000; }
+        .feature-title { font-size: 1.3rem; color: #1a1a1a; margin-bottom: 10px; font-weight: bold; }
+        
+        .contact { padding: 80px 0; background: #1a1a1a; color: white; text-align: center; }
+        .contact-info { display: flex; justify-content: center; gap: 50px; margin-top: 40px; flex-wrap: wrap; }
+        .contact-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .contact-item span { font-size: 2.5rem; color: #c9a227; }
+        .contact-item h3 { color: #c9a227; font-size: 1.2rem; }
+        
+        footer { background: #0a0a0a; color: white; text-align: center; padding: 20px 0; font-size: 0.9rem; }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2rem; }
+            .products-grid { grid-template-columns: 1fr; }
+            .product-image { height: 300px; }
+            .contact-info { flex-direction: column; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <div class="logo-img">🦷</div>
+                <div>
+                    <div style="font-size: 0.7rem; opacity: 0.8;">Sinus Medical</div>
+                    <div>Dental</div>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#products">منتجاتنا</a></li>
+                <li><a href="#features">خدماتنا</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Sinus Medical <span>Dental</span> 🇮🇶</h1>
+                <p>مورد متخصص في مستلزمات طب الأسنان في العراق<br>نقدم أحدث الأجهزة الطبية والتقنيات العالمية بأسعار تنافسية</p>
+                <a href="tel:07871450001" class="phone-number">📞 07871 450 001</a>
+                <a href="https://wa.me/9647871450001" class="contact-btn" target="_blank">💬 تواصل معنا عبر واتساب</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">منتجاتنا المميزة</h2>
+            
+            <div class="products-grid">
+                
+                <!-- للتعديل: ضع رابط صورتك هنا بدلاً من الرابط التالي -->
+                <div class="product-card">
+                    <div class="image-container">
+                        <img class="product-image" src="https://i.imgur.com/placeholder1.jpg" alt="CICADA G1">
+                        <span class="product-badge">جديد</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">جهاز CICADA G1</h3>
+                        <p class="product-description">جهاز أندو روتاري متطور لعلاج قنوات الجذر مع شاشة رقمية LCD وتحكم دقيق في السرعة.</p>
+                        <div class="product-specs">
+                            <strong>المواصفات:</strong><br>
+                            • شاشة LCD ملونة رقمية<br>
+                            • سرعات متعددة قابلة للتعديل<br>
+                            • بطارية ليثيوم قابلة للشحن<br>
+                            • رأس قابل للتعقيم التلقائي
+                        </div>
+                        <div class="price">450,000 د.ع</div>
+                        <a href="https://wa.me/9647871450001?text=مرحباً، أريد طلب جهاز CICADA G1" class="whatsapp-btn" target="_blank">طلب عبر واتساب</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="image-container">
+                        <img class="product-image" src="https://i.imgur.com/placeholder2.jpg" alt="Woodpecker LD.S MI">
+                        <span class="product-badge" style="background: #c9a227;">الأكثر مبيعاً</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">جهاز Woodpecker LD.S MI</h3>
+                        <p class="product-description">جهاز كيورنج لايت متطور بقوة 3000 ميجا واط مع قاعدة شحن ذكية ووضعين للعمل.</p>
+                        <div class="product-specs">
+                            <strong>المواصفات:</strong><br>
+                            • قوة الضوء: 3000 mW/cm²<br>
+                            • موجة: 420-480nm<br>
+                            • شاشة رقمية عالية الدقة<br>
+                            • وضعين للعمل: M/T
+                        </div>
+                        <div class="price">380,000 د.ع</div>
+                        <a href="https://wa.me/9647871450001?text=مرحباً، أريد طلب جهاز Woodpecker LD.S MI" class="whatsapp-btn" target="_blank">طلب عبر واتساب</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="image-container">
+                        <img class="product-image" src="https://i.imgur.com/placeholder3.jpg" alt="LumiDent">
+                        <span class="product-badge" style="background: #1a1a1a;">فاخر</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">جهاز LumiDent المتطور</h3>
+                        <p class="product-description">جهاز كيورنج لايت احترافي بتصميم أنيق وعصري باللون الأسود والذهبي.</p>
+                        <div class="product-specs">
+                            <strong>المواصفات:</strong><br>
+                            • رأس LED دقيق عالي الكفاءة<br>
+                            • درع واقي للضوء UV<br>
+                            • تحكم رقمي سهل الاستخدام<br>
+                            • قاعدة شحن لاسلكية
+                        </div>
+                        <div class="price">420,000 د.ع</div>
+                        <a href="https://wa.me/9647871450001?text=مرحباً، أريد طلب جهاز LumiDent" class="whatsapp-btn" target="_blank">طلب عبر واتساب</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="image-container">
+                        <img class="product-image" src="https://i.imgur.com/placeholder4.jpg" alt="C25 Plus">
+                        <span class="product-badge" style="background: #e74c3c;">عرض خاص</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">جهاز C25 Plus</h3>
+                        <p class="product-description">جهاز كيورنج لايت فائق السرعة (1 ثانية للتصلب) مع ضوء مركز عالي الكثافة.</p>
+                        <div class="product-specs">
+                            <strong>المواصفات:</strong><br>
+                            • وقت التصلب: 1 ثانية فقط<br>
+                            • قوة: 1500-2500 mW/cm²<br>
+                            • بطارية: 1400mAh Li-ion<br>
+                            • 3 أوضاع: Full, Ramp, Pulse
+                        </div>
+                        <div class="price">350,000 د.ع</div>
+                        <a href="https://wa.me/9647871450001?text=مرحباً، أريد طلب جهاز C25 Plus" class="whatsapp-btn" target="_blank">طلب عبر واتساب</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">لماذا تختارنا؟</h2>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 class="feature-title">ضمان أصلي</h3>
+                    <p>جميع أجهزتنا أصلية 100% مع ضمان مصنعي لمدة سنة كاملة</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🚚</div>
+                    <h3 class="feature-title">توصيل سريع</h3>
+                    <p>نوصل لجميع محافظات العراق خلال 24-48 ساعة</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🔧</div>
+                    <h3 class="feature-title">صيانة مجانية</h3>
+                    <p>صيانة دورية مجانية لجميع الأجهزة المباعة</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">💳</div>
+                    <h3 class="feature-title">دفع آمن</h3>
+                    <p>طرق دفع متعددة وآمنة تناسب جميع العملاء</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">تواصل معنا</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px;">نحن جاهزون لخدمتك على مدار الساعة</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📱</span>
+                    <h3>الهاتف</h3>
+                    <p>07871 450 001</p>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <h3>الموقع</h3>
+                    <p>العراق - بغداد</p>
+                </div>
+                <div class="contact-item">
+                    <span>💬</span>
+                    <h3>واتساب</h3>
+                    <p>متاح 24/7</p>
+                </div>
+                <div class="contact-item">
+                    <span>🕐</span>
+                    <h3>ساعات العمل</h3>
+                    <p>السبت - الخميس<br>9 ص - 9 م</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sinus Medical Dental. جميع الحقوق محفوظة. 🇮🇶</p>
+        </div>
+    </footer>
+
+</body>
+</html>
